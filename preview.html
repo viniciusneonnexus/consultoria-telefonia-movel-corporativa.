@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consultoria Telefonia Móvel Corporativa — Prévia local</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#18243a;font:16px/1.5 system-ui,sans-serif}nav{background:#212529;color:white} .wrap{max-width:1140px;margin:auto;padding:0 18px}nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:62px;gap:20px;flex-wrap:wrap}nav a{color:white;text-decoration:none}nav .brand{font-size:23px;font-weight:650}nav .links{display:flex;gap:20px;align-items:center;flex-wrap:wrap}main{padding-top:48px!important;padding-bottom:48px!important}h1,h2,h3,p{margin-top:0}h1{font-size:38px;line-height:1.2}h2{font-size:30px}h3{font-size:23px}.hero{background:linear-gradient(120deg,#142b53,#2368a1);color:white;border-radius:22px;padding:48px;margin-bottom:48px}.hero h1{font-size:clamp(36px,5vw,64px);font-weight:700;max-width:900px}.eyebrow{text-transform:uppercase;letter-spacing:.09em}.lead{font-size:20px;font-weight:300}.row{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.card{background:white;border:1px solid #dce3ee;border-radius:8px;box-shadow:0 3px 12px #172a4310;padding:24px}.section{margin-bottom:48px}button,.btn{display:inline-block;background:#0d6efd;color:white;border:0;border-radius:6px;padding:9px 16px;font:inherit;text-decoration:none;cursor:pointer}.light{background:white;color:#142b53}.outline{background:transparent;border:1px solid currentColor;color:#0d6efd}a{color:#0d6efd}label{display:block;font-weight:600}input,textarea,select{font:inherit;padding:9px;border:1px solid #aab7ca;border-radius:6px;max-width:100%;width:100%;background:white}form p{margin-bottom:16px}.notice{background:#e1ecfb;padding:12px 16px;border-radius:6px;margin-bottom:20px}.metrics{grid-template-columns:repeat(3,1fr)}.kanban{display:grid;grid-template-columns:repeat(6,minmax(165px,1fr));gap:12px;overflow:auto}.kanban .card{padding:14px}.item{display:block;border:1px solid #dce3ee;border-radius:6px;padding:9px;margin:8px 0}.muted{color:#53647b} [hidden]{display:none!important}@media(max-width:700px){.row,.metrics{grid-template-columns:1fr}.hero{padding:24px}nav .wrap{padding-top:12px;padding-bottom:12px}}
+</style></head><body>
+<nav><div class="wrap"><a class="brand" href="#inicio">Consultoria Telefonia Móvel Corporativa</a><div class="links" id="nav"></div></div></nav>
+<main class="wrap">
+<section id="inicio"><div class="hero"><p class="eyebrow">Soluções para empresas</p><h1>Conectamos sua empresa a novas oportunidades.</h1><p class="lead">Conheça nossos serviços e converse com nossa equipe.</p><a class="btn light" href="#contato">Solicitar contato</a></div>
+<div class="section"><h2>Nossos serviços</h2><div class="row"><article class="card"><h3>Consultoria</h3><p>Planejamento e acompanhamento de projetos empresariais.</p></article><article class="card"><h3>Atendimento</h3><p>Uma equipe próxima para entender suas necessidades.</p></article></div></div>
+<div class="card" id="contato"><h2>Fale conosco</h2><form id="contact">
+<p><label>Nome<input required name="nome"></label></p><p><label>E-mail<input required type="email" name="email"></label></p><p><label>Telefone<input name="telefone"></label></p><p><label>Empresa<input name="empresa"></label></p><p><label>Como podemos ajudar?<textarea name="notas" rows="4"></textarea></label></p><button>Enviar contato</button></form></div></section>
+<section id="sobre" hidden><h1>Sobre nós</h1><p class="lead">A Consultoria Telefonia Móvel Corporativa oferece consultoria e atendimento para empresas.</p><p>Conhecemos seus desafios e acompanhamos cada oportunidade de perto.</p></section>
+<section id="login" hidden><h1>Entrar</h1><div class="card"><p>Prévia interativa com dados fictícios. Entre para explorar o CRM.</p><button onclick="location.hash='crm'">Entrar na demonstração</button></div></section>
+<section id="crm" hidden><p class="notice">CRM de demonstração · Dados fictícios</p><h1>Dashboard</h1><div class="row metrics" id="metrics"></div><h2 style="margin-top:30px">Leads por status</h2><div class="card" id="counts"></div><h2 style="margin-top:24px">Próximas tarefas</h2><div class="card">Retornar contato com Ana · Amanhã</div></section>
+<section id="leads" hidden><h1>Leads</h1><p><select id="filter" onchange="renderLeads()"></select></p><div id="list"></div></section>
+<section id="pipeline" hidden><h1>Funil de vendas</h1><div class="kanban" id="board"></div></section>
+<section id="detalhe" hidden><div id="detail"></div></section>
+</main>
+<script>
+const stages=['Novo','Em contato','Proposta enviada','Negociação','Ganho','Perdido'];
+let data=[{nome:'Ana Martins',email:'ana@example.com',empresa:'Atlas Ltda.',status:'Novo'},{nome:'Bruno Costa',email:'bruno@example.com',empresa:'Vértice',status:'Em contato'},{nome:'Carla Souza',email:'carla@example.com',empresa:'Norte',status:'Proposta enviada'},{nome:'Diego Lima',email:'diego@example.com',empresa:'Orbe',status:'Ganho'}];
+let logged=false,selected=0;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const el=id=>document.getElementById(id);
+function nav(){el('nav').innerHTML='<a href="#inicio">Início</a><a href="#sobre">Sobre</a>'+(logged?'<a href="#crm">CRM</a><a href="#leads">Leads</a><a href="#pipeline">Funil</a><button class="outline light" onclick="logged=false;location.hash=\'inicio\';show()">Sair</button>':'<a href="#login">Entrar</a>')}
+function detail(i){selected=i;location.hash='detalhe';show()}
+function renderLeads(){let f=el('filter').value;el('list').innerHTML=data.map((d,i)=>!f||d.status===f?'<a class="item" href="#detalhe" onclick="selected='+i+'">'+esc(d.nome)+' · '+esc(d.status)+' · '+esc(d.email)+'</a>':'').join('')}
+function show(){let p=location.hash.slice(1)||'inicio';if(p==='contato'){p='inicio'}if(['crm','leads','pipeline','detalhe'].includes(p)&&!logged){p='login'}if(p==='crm')logged=true;
+document.querySelectorAll('main>section').forEach(x=>x.hidden=x.id!==p);nav();
+let counts=stages.map(s=>data.filter(d=>d.status===s).length);
+el('metrics').innerHTML=[[data.length,'Leads'],[(100*(counts[4]||0)/Math.max(1,data.length)).toFixed(1)+'%','Conversão'],[1,'Tarefas pendentes']].map(a=>'<div class="card"><h2>'+a[0]+'</h2>'+a[1]+'</div>').join('');
+el('counts').innerHTML=stages.map((s,i)=>'<div>'+s+' · '+counts[i]+'</div>').join('');
+el('filter').innerHTML='<option value="">Todos os status</option>'+stages.map(s=>'<option>'+s+'</option>').join('');renderLeads();
+el('board').innerHTML=stages.map(s=>'<div class="card"><h3>'+s+'</h3>'+data.map((d,i)=>d.status===s?'<a class="item" href="#detalhe" onclick="selected='+i+'">'+esc(d.nome)+'</a>':'').join('')+'</div>').join('');
+let d=data[selected];if(d)el('detail').innerHTML='<h1>'+esc(d.nome)+'</h1><div class="card"><p>'+esc(d.email)+' · '+esc(d.empresa)+'</p><p>Status · '+esc(d.status)+'</p></div><h2 style="margin-top:24px">Histórico</h2><div class="card">Sem interações registradas.</div><h2 style="margin-top:24px">Tarefas</h2><div class="card">Sem tarefas registradas.</div>';
+}
+el('contact').onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target));data.push({...f,status:'Novo'});e.target.reset();let n=document.createElement('p');n.className='notice';n.textContent='Contato adicionado à demonstração nesta página.';e.target.prepend(n);setTimeout(()=>n.remove(),5000);show()};
+window.addEventListener('hashchange',show);
+// The demonstration login is intentionally local and requires no credentials.
+function enterDemo(){logged=true;location.hash='crm';show()}
+document.querySelector('#login button').onclick=enterDemo;
+show();
+</script></body></html>
